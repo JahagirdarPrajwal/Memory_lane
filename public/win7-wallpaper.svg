@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="sky" cx="46%" cy="50%" r="75%">
+      <stop offset="0" stop-color="#35a9ff"/>
+      <stop offset=".48" stop-color="#0878d4"/>
+      <stop offset="1" stop-color="#003d91"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d9f4ff" stop-opacity=".72"/>
+      <stop offset=".34" stop-color="#73d4ff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#1384d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pane1" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffcf35"/>
+      <stop offset="1" stop-color="#f07318"/>
+    </linearGradient>
+    <linearGradient id="pane2" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8ce341"/>
+      <stop offset="1" stop-color="#32a83d"/>
+    </linearGradient>
+    <linearGradient id="pane3" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#32b7ff"/>
+      <stop offset="1" stop-color="#0866ca"/>
+    </linearGradient>
+    <linearGradient id="pane4" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ff6c5d"/>
+      <stop offset="1" stop-color="#c91e35"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="logoGlow">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <ellipse cx="850" cy="470" rx="690" ry="620" fill="url(#glow)"/>
+  <path d="M-120 790C170 535 475 554 755 665s510 81 965-146" fill="none" stroke="#b2ebff" stroke-opacity=".22" stroke-width="4"/>
+  <path d="M-50 845C260 565 503 610 783 720s584 38 930-190" fill="none" stroke="#72cff9" stroke-opacity=".2" stroke-width="10"/>
+  <path d="M-120 810C205 680 356 735 575 832" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+  <g fill="#c9efff" opacity=".38" filter="url(#blur)">
+    <circle cx="122" cy="166" r="45"/><circle cx="1370" cy="165" r="70"/>
+    <circle cx="1250" cy="720" r="42"/><circle cx="345" cy="635" r="34"/>
+  </g>
+  <g transform="translate(670 285) skewY(-4)" filter="url(#logoGlow)">
+    <path d="M0 15L122 0v118L0 125z" fill="url(#pane1)" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M137-2L269-18v128l-132 7z" fill="url(#pane2)" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M0 141l122-7v120L0 239z" fill="url(#pane3)" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M137 133l132-7v130l-132-17z" fill="url(#pane4)" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+  </g>
+  <g fill="#fff" opacity=".65">
+    <circle cx="645" cy="304" r="3"/><circle cx="955" cy="250" r="2"/>
+    <circle cx="1020" cy="477" r="4"/><circle cx="570" cy="535" r="2"/>
+    <circle cx="1150" cy="345" r="2"/><circle cx="440" cy="286" r="3"/>
+  </g>
+</svg>
