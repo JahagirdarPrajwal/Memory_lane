@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import type { CSSProperties, FormEvent } from "react";
-import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowDown,
@@ -35,6 +35,17 @@ import { awards } from "@/data/awards";
 import type { Award, Person } from "@/data/types";
 import { PaperCard, PasswordModal, SectionHeading } from "@/components/ui";
 import { StickerVault } from "@/components/sticker-vault";
+import {
+  addDoc,
+  collection,
+  limit,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+  Timestamp,
+} from "firebase/firestore";
+import { getDb } from "@/lib/firebase";
 import finaleFrame from "@/frame image.jpeg";
 
 type GuestNote = {
@@ -45,37 +56,31 @@ type GuestNote = {
   demo?: boolean;
 };
 
-const demoNotes: GuestNote[] = [
-  {
-    id: "demo-future",
-    name: "Future us",
-    message: "If we are reading this years later: yes, somebody is probably still five minutes away.",
-    createdAt: "A note from tomorrow",
-    demo: true,
-  },
-  {
-    id: "demo-archive",
-    name: "The camera roll",
-    message: "I contain 600 near-identical photos and every single one is historically important.",
-    createdAt: "Extremely official",
-    demo: true,
-  },
-];
+const demoNotes: GuestNote[] = [];
 
 const letterPeople = people.filter((person) => person.id !== "avni");
 
-const guestbookEvent = "memoryroll:guestbook-change";
-const subscribeToGuestbook = (callback: () => void) => {
-  window.addEventListener("storage", callback);
-  window.addEventListener(guestbookEvent, callback);
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(guestbookEvent, callback);
-  };
-};
-const getGuestbookSnapshot = () =>
-  window.localStorage.getItem("memoryroll-guestbook") ?? "[]";
-const getServerGuestbookSnapshot = () => "[]";
+const GUESTBOOK_KEY = "memoryroll-guestbook";
+
+function formatNoteDate(value: unknown): string {
+  const date =
+    value instanceof Timestamp ? value.toDate() : value instanceof Date ? value : null;
+  if (!date) return "just now";
+  return new Intl.DateTimeFormat("en", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
+function readLocalNotes(): GuestNote[] {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(GUESTBOOK_KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 function Reveal({
   children,
@@ -593,50 +598,80 @@ function StickerVaultSection() {
 }
 
 function GuestbookSection() {
-  const storedNotes = useSyncExternalStore(
-    subscribeToGuestbook,
-    getGuestbookSnapshot,
-    getServerGuestbookSnapshot,
-  );
-  const notes = useMemo<GuestNote[]>(() => {
-    try {
-      const parsed = JSON.parse(storedNotes);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  }, [storedNotes]);
+  const cloudEnabled = getDb() !== null;
+  const [notes, setNotes] = useState<GuestNote[]>([]);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  const [sending, setSending] = useState(false);
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    const db = getDb();
+    if (!db) {
+      const timer = window.setTimeout(() => setNotes(readLocalNotes()), 0);
+      return () => window.clearTimeout(timer);
+    }
+    const wall = query(collection(db, "guestbook"), orderBy("createdAt", "desc"), limit(100));
+    const unsubscribe = onSnapshot(
+      wall,
+      (snapshot) => {
+        setNotes(
+          snapshot.docs.map((entry) => {
+            const data = entry.data();
+            return {
+              id: entry.id,
+              name: String(data.name ?? "Someone"),
+              message: String(data.message ?? ""),
+              createdAt: formatNoteDate(data.createdAt),
+            } satisfies GuestNote;
+          }),
+        );
+      },
+      () => setNotes(readLocalNotes()),
+    );
+    return () => unsubscribe();
+  }, []);
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const cleanName = name.trim();
-    const cleanMessage = message.trim();
+    if (sending) return;
+    const cleanName = name.trim().slice(0, 28);
+    const cleanMessage = message.trim().slice(0, 220);
     if (!cleanName || !cleanMessage) {
       setError("A name and a tiny message, please. The wall dislikes mysterious silence.");
       return;
     }
-    const note: GuestNote = {
-      id: `${Date.now()}-${cleanName}`,
-      name: cleanName.slice(0, 28),
-      message: cleanMessage.slice(0, 220),
-      createdAt: new Intl.DateTimeFormat("en", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      }).format(new Date()),
-    };
-    const next = [note, ...notes].slice(0, 30);
-    window.localStorage.setItem("memoryroll-guestbook", JSON.stringify(next));
-    window.dispatchEvent(new Event(guestbookEvent));
-    setName("");
-    setMessage("");
     setError("");
-    setSaved(true);
-    window.setTimeout(() => setSaved(false), 2500);
+    setSending(true);
+    const db = getDb();
+    try {
+      if (db) {
+        await addDoc(collection(db, "guestbook"), {
+          name: cleanName,
+          message: cleanMessage,
+          createdAt: serverTimestamp(),
+        });
+      } else {
+        const note: GuestNote = {
+          id: `${Date.now()}-${cleanName}`,
+          name: cleanName,
+          message: cleanMessage,
+          createdAt: formatNoteDate(new Date()),
+        };
+        const next = [note, ...readLocalNotes()].slice(0, 100);
+        window.localStorage.setItem(GUESTBOOK_KEY, JSON.stringify(next));
+        setNotes(next);
+      }
+      setName("");
+      setMessage("");
+      setSaved(true);
+      window.setTimeout(() => setSaved(false), 2500);
+    } catch {
+      setError("Could not reach the wall right now. Please try again in a moment.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const visibleNotes = [...notes, ...demoNotes];
@@ -653,7 +688,7 @@ function GuestbookSection() {
               the credits <em>roll.</em>
             </>
           }
-          copy="Add a note for the group. In this demo it stays only in this browser; later we can connect the wall to a tiny shared database."
+          copy="Add a note for the group. It lands on the shared wall in real time, so everyone who visits gets to see it."
           light
         />
         <div className="guestbook-layout">
@@ -684,10 +719,14 @@ function GuestbookSection() {
               <span className="guest-error" role="alert">
                 {error}
               </span>
-              <motion.button type="submit" whileTap={{ scale: 0.96 }}>
+              <motion.button type="submit" whileTap={{ scale: 0.96 }} disabled={sending}>
                 {saved ? (
                   <>
                     <Heart size={17} fill="currentColor" /> stuck to the wall
+                  </>
+                ) : sending ? (
+                  <>
+                    <Send size={17} /> pinning...
                   </>
                 ) : (
                   <>
@@ -695,11 +734,20 @@ function GuestbookSection() {
                   </>
                 )}
               </motion.button>
-              <small>Demo mode: saved locally on this device.</small>
+              <small>
+                {cloudEnabled
+                  ? "Shared wall — everyone who visits can see your note."
+                  : "Saved on this device only."}
+              </small>
             </form>
           </Reveal>
 
           <div className="note-wall" aria-live="polite">
+            {visibleNotes.length === 0 && (
+              <p className="note-wall-empty">
+                No notes yet. Be the first to scribble something on the wall.
+              </p>
+            )}
             {visibleNotes.map((note, index) => (
               <motion.article
                 className={`guest-note note-color-${(index % 5) + 1}`}

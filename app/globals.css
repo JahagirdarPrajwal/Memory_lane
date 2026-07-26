@@ -222,7 +222,7 @@ body.modal-open .floating-sticker-field {
   opacity: 0;
   color: var(--ink);
   background: var(--paper);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   transform: translate(-50%, -4px);
   pointer-events: none;
@@ -338,7 +338,7 @@ body.modal-open .floating-sticker-field {
   border-radius: 999px;
   color: var(--cobalt);
   background: rgb(255 255 255 / 54%);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -605,7 +605,7 @@ body.modal-open .floating-sticker-field {
   bottom: 24px;
   max-width: 230px;
   color: rgb(255 255 255 / 55%);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
   line-height: 1.45;
@@ -630,7 +630,7 @@ body.modal-open .floating-sticker-field {
   border-radius: 999px;
   color: white;
   background: rgb(5 33 116 / 50%);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-decoration: none;
@@ -796,7 +796,7 @@ body.modal-open .floating-sticker-field {
   align-items: center;
   gap: 4px;
   color: var(--cobalt);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -908,7 +908,7 @@ body.modal-open .floating-sticker-field {
   gap: 8px;
   overflow: hidden;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -948,7 +948,7 @@ body.modal-open .floating-sticker-field {
   align-items: center;
   gap: 6px;
   color: var(--muted-ink);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -1027,7 +1027,7 @@ body.modal-open .floating-sticker-field {
   color: var(--ink);
   background: var(--paper);
   box-shadow: 1px 2px 0 rgb(19 23 17 / 18%);
-  font-size: 9px;
+  font-size: 11px;
   font-style: normal;
   font-weight: 900;
 }
@@ -1041,7 +1041,7 @@ body.modal-open .floating-sticker-field {
 .folder-card > small {
   margin-top: 5px;
   color: var(--cobalt);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1050,7 +1050,7 @@ body.modal-open .floating-sticker-field {
 .folder-card > p {
   margin: 13px 0 20px;
   color: var(--muted-ink);
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   line-height: 1.45;
 }
 
@@ -1060,7 +1060,7 @@ body.modal-open .floating-sticker-field {
   gap: 5px;
   margin-top: auto;
   color: #777b70;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -1073,7 +1073,7 @@ body.modal-open .floating-sticker-field {
   color: var(--muted-ink);
   background: #ded9ce;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .drive-blueprint {
@@ -1155,7 +1155,7 @@ body.modal-open .floating-sticker-field {
   background: var(--sun);
   box-shadow: 0 3px 0 var(--ink);
   font-family: var(--font-display), sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.18em;
   text-align: center;
@@ -1179,7 +1179,7 @@ body.modal-open .floating-sticker-field {
   border-radius: 999px;
   color: var(--sun);
   background: rgb(255 255 255 / 8%);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1240,7 +1240,7 @@ body.modal-open .floating-sticker-field {
   color: var(--cobalt-dark);
   background: var(--sun);
   font-family: var(--font-body), sans-serif;
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .upload-hatch {
@@ -1303,7 +1303,7 @@ body.modal-open .floating-sticker-field {
   border: 1px solid currentColor;
   color: var(--coral);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 900;
   transform: rotate(-8deg);
 }
@@ -1396,7 +1396,7 @@ body.modal-open .floating-sticker-field {
   margin-top: 17px;
   color: var(--muted-ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .contribute-safety {
@@ -1412,7 +1412,7 @@ body.modal-open .floating-sticker-field {
   border: 1px dashed rgb(255 255 255 / 30%);
   border-radius: 6px;
   color: rgb(255 255 255 / 65%);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-align: center;
 }
@@ -1423,7 +1423,7 @@ body.modal-open .floating-sticker-field {
   border-radius: 3px;
   color: var(--cobalt-dark);
   background: var(--mint);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1549,7 +1549,7 @@ body.modal-open .floating-sticker-field {
 
 .desktop-icon small {
   max-width: 76px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.1;
   text-align: center;
   text-shadow:
@@ -1624,7 +1624,7 @@ body.modal-open .floating-sticker-field {
   background: #fff6ce;
   box-shadow: 2px 2px 0 rgb(0 0 0 / 30%);
   font-family: "Segoe UI", sans-serif;
-  font-size: 9px;
+  font-size: 11px;
   font-style: normal;
   font-weight: 800;
 }
@@ -1648,7 +1648,7 @@ body.modal-open .floating-sticker-field {
   border-radius: 3px;
   color: #173153;
   background: rgb(255 255 255 / 72%);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-shadow: none;
   backdrop-filter: blur(4px);
@@ -1686,7 +1686,7 @@ body.modal-open .floating-sticker-field {
 
 .desktop-note b {
   color: #b42a20;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
 }
 
@@ -1788,7 +1788,7 @@ body.modal-open .floating-sticker-field {
 }
 
 .taskbar-tray span {
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.25;
 }
 
@@ -1993,7 +1993,7 @@ body.sticker-chaos-open {
 
 .award-card > small {
   color: var(--cobalt);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2009,7 +2009,7 @@ body.sticker-chaos-open {
 .award-card p {
   margin: 0;
   color: var(--muted-ink);
-  font-size: 0.96rem;
+  font-size: 1rem;
   line-height: 1.45;
 }
 
@@ -2108,7 +2108,7 @@ body.sticker-chaos-open {
 .guestbook-form label {
   margin-bottom: 5px;
   color: var(--cobalt);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -2160,7 +2160,7 @@ body.sticker-chaos-open {
 
 .message-label span {
   color: var(--muted-ink);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -2168,7 +2168,7 @@ body.sticker-chaos-open {
   min-height: 30px;
   padding-top: 7px;
   color: #bd321f;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -2185,10 +2185,15 @@ body.sticker-chaos-open {
   font-weight: 900;
 }
 
+.guestbook-form button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
 .guestbook-form > small {
   margin-top: 15px;
   color: var(--muted-ink);
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -2197,6 +2202,18 @@ body.sticker-chaos-open {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 26px;
   align-items: start;
+}
+
+.note-wall-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 40px 22px;
+  border: 2px dashed rgb(255 255 255 / 35%);
+  border-radius: 12px;
+  color: rgb(255 255 255 / 78%);
+  font-family: var(--font-hand), cursive;
+  font-size: 1.4rem;
+  text-align: center;
 }
 
 .guest-note {
@@ -2254,7 +2271,7 @@ body.sticker-chaos-open {
   margin-bottom: 17px;
   padding: 3px 6px;
   border: 1px solid rgb(22 24 18 / 30%);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -2284,7 +2301,7 @@ body.sticker-chaos-open {
 
 .guest-note time {
   opacity: 0.55;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -2439,7 +2456,7 @@ body.sticker-chaos-open {
 
 .modal-kicker {
   color: var(--cobalt);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2470,7 +2487,7 @@ body.sticker-chaos-open {
   display: block;
   margin-bottom: 6px;
   color: var(--muted-ink);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -2510,7 +2527,7 @@ body.sticker-chaos-open {
   min-height: 26px;
   padding-top: 7px;
   color: #c13324;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -2563,7 +2580,7 @@ body.sticker-chaos-open {
   border: 2px solid var(--coral);
   opacity: 0.8;
   color: var(--coral);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2760,7 +2777,7 @@ body.sticker-chaos-open {
 
   .hero-copy p {
     max-width: 360px;
-    font-size: 0.92rem;
+    font-size: 0.98rem;
   }
 
   .face-lineup {
@@ -2797,7 +2814,7 @@ body.sticker-chaos-open {
   .scroll-ticket {
     bottom: 62px;
     padding: 7px 10px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .letters-section,
@@ -2860,11 +2877,11 @@ body.sticker-chaos-open {
   }
 
   .window-path {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .window-toolbar span {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .folder-grid {
@@ -2956,7 +2973,7 @@ body.sticker-chaos-open {
   }
 
   .desktop-icon small {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .sticker-vault-folder-positioner {
@@ -2987,7 +3004,7 @@ body.sticker-chaos-open {
   }
 
   .desktop-note span {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .windows-taskbar {
@@ -3012,7 +3029,7 @@ body.sticker-chaos-open {
     width: max-content;
     max-width: calc(100vw - 110px);
     overflow: hidden;
-    font-size: 0.95rem;
+    font-size: 1rem;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
