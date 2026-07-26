@@ -1,14 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "motion/react";
-import { Music2, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import cursorEmoji from "@/Middle Finger Emoji.png";
 
 type ManifestSticker = {
@@ -76,18 +69,6 @@ const compactStickerAnchors: ReadonlyArray<readonly [number, number]> = [
   [50, 91],
   [91, 89],
 ];
-
-const musicEvent = "memoryroll:music-change";
-const subscribeToMusic = (callback: () => void) => {
-  window.addEventListener("storage", callback);
-  window.addEventListener(musicEvent, callback);
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(musicEvent, callback);
-  };
-};
-const getMusicSnapshot = () => window.localStorage.getItem("memoryroll-music") === "on";
-const getServerMusicSnapshot = () => false;
 
 function seededRandom(seed: number) {
   let value = seed >>> 0;
@@ -236,56 +217,6 @@ function CustomCursor() {
   );
 }
 
-function MusicToggle() {
-  const playing = useSyncExternalStore(
-    subscribeToMusic,
-    getMusicSnapshot,
-    getServerMusicSnapshot,
-  );
-  const [message, setMessage] = useState(false);
-
-  const toggle = () => {
-    const next = !playing;
-    window.localStorage.setItem("memoryroll-music", next ? "on" : "off");
-    window.dispatchEvent(new Event(musicEvent));
-    setMessage(true);
-    window.setTimeout(() => setMessage(false), 2600);
-  };
-
-  return (
-    <div className="music-control">
-      <AnimatePresence>
-        {message && (
-          <motion.div
-            className="music-toast"
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8 }}
-          >
-            <Music2 size={15} />
-            Song slot ready — add your anthem later.
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <motion.button
-        type="button"
-        className={`music-button ${playing ? "is-playing" : ""}`}
-        aria-label={playing ? "Turn demo music off" : "Turn demo music on"}
-        aria-pressed={playing}
-        onClick={toggle}
-        whileTap={{ scale: 0.9 }}
-      >
-        {playing ? <Volume2 size={20} /> : <VolumeX size={20} />}
-        <span className="music-bars" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-      </motion.button>
-    </div>
-  );
-}
-
 function SectionNav() {
   const [active, setActive] = useState("hello");
 
@@ -334,7 +265,6 @@ export function SiteChrome() {
       <FloatingStickers />
       <CustomCursor />
       <SectionNav />
-      <MusicToggle />
     </>
   );
 }

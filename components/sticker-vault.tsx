@@ -150,6 +150,7 @@ function DraggableSticker({
   zCounterRef,
   reducedMotion,
   compact,
+  interactive,
 }: {
   placement: StickerPlacement;
   index: number;
@@ -161,6 +162,7 @@ function DraggableSticker({
   zCounterRef: RefObject<number>;
   reducedMotion: boolean;
   compact: boolean;
+  interactive: boolean;
 }) {
   const destination =
     phase === "open"
@@ -215,7 +217,7 @@ function DraggableSticker({
               ease: [0.4, 0, 0.6, 1],
             }
       }
-      drag={phase === "open"}
+      drag={phase === "open" && interactive}
       dragConstraints={constraintsRef}
       dragElastic={compact ? 0 : 0.04}
       dragMomentum={false}
@@ -244,6 +246,16 @@ function StickerChaosOverlay({
 }) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const zCounter = useRef(placements.length + 20);
+  // Enable dragging only after the burst has flown out. Turning drag on at the
+  // same time as the position animation lets Framer's drag hijack x/y and cancel
+  // the burst (which is why it looked "straight" in the production build).
+  const [interactive, setInteractive] = useState(false);
+
+  useEffect(() => {
+    if (phase !== "open") return;
+    const timer = window.setTimeout(() => setInteractive(true), reducedMotion ? 260 : 1150);
+    return () => window.clearTimeout(timer);
+  }, [phase, reducedMotion]);
 
   return (
     <div
@@ -263,6 +275,7 @@ function StickerChaosOverlay({
           zCounterRef={zCounter}
           reducedMotion={reducedMotion}
           compact={compact}
+          interactive={interactive}
         />
       ))}
       <motion.button
